@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nabin Note — दैनिक खाता</title>
+<title>दैनिक खाता — आम्दानी, खर्च र सापटी</title>
 
 <style>
 :root{
@@ -17,6 +17,7 @@
   --brand2:#7c3aed;
   --income:#16a34a;
   --expense:#e11d48;
+  --warn:#d97706;
   --shadow:0 12px 34px -14px rgba(15,23,42,.35);
   --radius:18px;
 }
@@ -27,6 +28,7 @@
   --text:#e6edf7;
   --muted:#8b9bb4;
   --line:#22304a;
+  --warn:#f59e0b;
   --shadow:0 12px 34px -14px rgba(0,0,0,.75);
 }
 
@@ -86,7 +88,7 @@ body{
 
 /* ---------- STATS ---------- */
 .stats{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px;
 }
 .stat{
   background:var(--card);border:1px solid var(--line);border-radius:16px;
@@ -100,10 +102,12 @@ body{
 }
 .stat.in::after{background:var(--income);}
 .stat.out::after{background:var(--expense);}
+.stat.loan::after{background:var(--warn);}
 .stat .lbl{font-size:11.5px;color:var(--muted);display:flex;gap:6px;align-items:center;}
 .stat .val{font-size:19px;font-weight:800;margin-top:6px;letter-spacing:-.3px;}
 .stat.in .val{color:var(--income);}
 .stat.out .val{color:var(--expense);}
+.stat.loan .val{color:var(--warn);}
 
 /* ---------- LAYOUT ---------- */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;}
@@ -139,6 +143,7 @@ input[type="date"]{cursor:pointer;}
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
 }
 .btn:active{transform:scale(.97);}
+.btn.small{padding:8px 12px;font-size:12.5px;border-radius:9px;}
 .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 8px 20px -8px var(--brand);}
 .btn-primary:hover{filter:brightness(1.1);}
 .btn-ghost{background:var(--field);color:var(--text);border:1px solid var(--line);}
@@ -202,6 +207,39 @@ tbody tr{transition:background .15s;}
 .empty{text-align:center;padding:38px 10px;color:var(--muted);font-size:13.5px;}
 .empty .big{font-size:34px;display:block;margin-bottom:8px;opacity:.6;}
 
+/* ---------- LOANS ---------- */
+.loan-summary{
+  display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);
+  background:var(--field);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;margin-bottom:14px;
+}
+.loan-summary strong{color:var(--text);}
+#loanOut{color:var(--warn);}
+
+.loan-item{
+  border:1px solid var(--line);border-radius:14px;padding:12px;
+  margin-bottom:10px;background:var(--field);
+}
+.loan-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.loan-person{font-weight:800;}
+.loan-date{font-size:11px;color:var(--muted);margin-left:6px;}
+.loan-badge{padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+.loan-badge.active{background:rgba(217,119,6,.15);color:var(--warn);}
+.loan-badge.settled{background:rgba(22,163,74,.14);color:var(--income);}
+.loan-meta{
+  font-size:12px;color:var(--muted);margin:6px 0 10px;
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+.loan-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.repay-panel{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);}
+.repay-panel .form{grid-template-columns:1fr 1fr;gap:8px;}
+.repay-list{margin-top:10px;font-size:12px;color:var(--muted);}
+.repay-item{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:4px 0;border-bottom:1px dashed var(--line);
+}
+.repay-item:last-child{border-bottom:none;}
+
 /* ---------- SUMMARY ---------- */
 .summary{
   margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
@@ -234,6 +272,9 @@ tbody tr{transition:background .15s;}
 .footer{text-align:center;font-size:11.5px;color:var(--muted);padding:16px 0 6px;}
 
 /* ---------- RESPONSIVE ---------- */
+@media(max-width:1000px){
+  .stats{grid-template-columns:repeat(3,1fr);}
+}
 @media(max-width:860px){
   .stats{grid-template-columns:repeat(2,1fr);}
   .grid2{grid-template-columns:1fr;}
@@ -248,6 +289,7 @@ tbody tr{transition:background .15s;}
   .brand h1{font-size:16px;}
   .stat .val{font-size:16px;}
   .card{padding:14px;}
+  .repay-panel .form{grid-template-columns:1fr;}
 }
 
 /* ---------- PRINT ---------- */
@@ -255,7 +297,8 @@ tbody tr{transition:background .15s;}
   body{background:#fff;padding:0;color:#000;}
   .topbar{background:#152536 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none;}
   .card,.stat{box-shadow:none;border:1px solid #ccc;}
-  .form-card,.chart-card,.toolbar,.filters,.chips,.toast,.icon-btn,.act,.no-print{display:none !important;}
+  .form-card,.chart-card,.toolbar,.filters,.chips,.toast,.icon-btn,.act,.no-print,
+  .loan-card{display:none !important;}
   table{min-width:0;font-size:11px;}
   thead th{background:#152536 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   .card{break-inside:avoid;}
@@ -271,8 +314,8 @@ tbody tr{transition:background .15s;}
     <div class="brand">
       <div class="logo">💰</div>
       <div>
-        <h1>Nabin Note</h1>
-        <p>दैनिक आम्दानी–खर्च तथा बचत व्यवस्थापन</p>
+        <h1>दैनिक खाता</h1>
+        <p>आम्दानी, खर्च र सापटी व्यवस्थापन</p>
       </div>
     </div>
     <button class="icon-btn" id="themeBtn" title="Theme बदल्नुहोस्">🌙</button>
@@ -291,6 +334,10 @@ tbody tr{transition:background .15s;}
     <div class="stat">
       <div class="lbl">🗓️ यो महिनाको बचत</div>
       <div class="val" id="sMonthBal">रु. 0</div>
+    </div>
+    <div class="stat loan">
+      <div class="lbl">🤝 सापटी बाँकी</div>
+      <div class="val" id="sLoanOut">रु. 0</div>
     </div>
     <div class="stat">
       <div class="lbl">🏦 कुल बचत</div>
@@ -319,7 +366,7 @@ tbody tr{transition:background .15s;}
 
         <div class="field">
           <label>नाम / व्यक्ति / स्रोत</label>
-          <input type="text" id="name" placeholder="जस्तै: रमेश, पसल, तलब">
+          <input type="text" id="name" placeholder="जस्तै: पसल, तलब, भाडा">
         </div>
 
         <div class="field">
@@ -371,6 +418,53 @@ tbody tr{transition:background .15s;}
       </div>
     </section>
   </div>
+
+  <!-- LOANS -->
+  <section class="card loan-card">
+    <h3>सापटी व्यवस्थापन</h3>
+
+    <div class="loan-summary">
+      <span>कुल सापटी: <strong id="loanTotal">रु. 0.00</strong></span>
+      <span>फिर्ता भएको: <strong id="loanPaid">रु. 0.00</strong></span>
+      <span>बाँकी: <strong id="loanOut">रु. 0.00</strong></span>
+    </div>
+
+    <div class="form" style="margin-bottom:16px;">
+      <div class="field">
+        <label>व्यक्तिको नाम</label>
+        <input type="text" id="loanPerson" placeholder="जसलाई सापटी दिनुभयो">
+      </div>
+      <div class="field">
+        <label>रकम (रु.)</label>
+        <input type="number" id="loanAmount" min="0.01" step="0.01" placeholder="0.00">
+      </div>
+      <div class="field">
+        <label>मिति</label>
+        <input type="date" id="loanDate">
+      </div>
+      <div class="field">
+        <label>भुक्तानी माध्यम</label>
+        <select id="loanMethod">
+          <option>नगद</option>
+          <option>eSewa</option>
+          <option>Khalti</option>
+          <option>बैंक / QR</option>
+          <option>कार्ड</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>टिप्पणी (ऐच्छिक)</label>
+        <input type="text" id="loanNote" placeholder="छोटो टिप्पणी...">
+      </div>
+      <div class="full">
+        <button class="btn btn-primary" style="width:100%;" onclick="addLoan()">
+          ➕ सापटी दिनुहोस्
+        </button>
+      </div>
+    </div>
+
+    <div id="loanList"></div>
+  </section>
 
   <!-- STATEMENT -->
   <section class="card">
@@ -440,7 +534,7 @@ tbody tr{transition:background .15s;}
   <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreData(event)">
 
   <p class="footer">
-    Official Account Statement • Daily Record • <span id="generated"></span>
+    Daily Account Statement • <span id="generated"></span>
   </p>
 </div>
 
@@ -449,6 +543,7 @@ tbody tr{transition:background .15s;}
 <script>
 /* ================= CONSTANTS ================= */
 const STORE_KEY = 'dailyAccounts';
+const LOAN_KEY = 'dailyLoans';
 const NEP_DAYS = ['आइत','सोम','मंगल','बुध','बिहि','शुक्र','शनि'];
 const CATS = {
   expense: ['खाना','यातायात','किराना','घरभाडा','बिजुली/पानी','इन्टरनेट','स्वास्थ्य','शिक्षा','मनोरञ्जन','लुगाफाटो','मर्मत','अन्य'],
@@ -457,8 +552,10 @@ const CATS = {
 
 /* ================= STATE ================= */
 let transactions = load();
+let loans = loadLoans();
 let editingId = null;
 let currentType = 'expense';
+let openRepayId = null;
 let filter = { from:'', to:'', type:'all', category:'all', q:'' };
 
 /* ================= HELPERS ================= */
@@ -487,7 +584,7 @@ function toast(msg, type){
   t._timer = setTimeout(() => t.className = 'toast', 2600);
 }
 
-/* ================= STORAGE ================= */
+/* ================= TRANSACTIONS STORAGE ================= */
 function normalize(r){
   return {
     id: r.id ?? (Date.now() + Math.random()),
@@ -511,9 +608,45 @@ function save(){
   localStorage.setItem(STORE_KEY, JSON.stringify(transactions));
 }
 
+/* ================= LOANS STORAGE ================= */
+function normalizeLoan(l){
+  const reps = Array.isArray(l.repayments) ? l.repayments.map(r => ({
+    id: r.id ?? (Date.now() + Math.random()),
+    date: r.date || todayKey(),
+    amount: Number(r.amount) || 0,
+    method: r.method || 'नगद',
+    note: r.note || '',
+    createdAt: r.createdAt || new Date().toISOString()
+  })).filter(r => r.amount > 0) : [];
+
+  return {
+    id: l.id ?? (Date.now() + Math.random()),
+    person: String(l.person || l.name || '—').trim() || '—',
+    amount: Number(l.amount) || 0,
+    date: l.date || todayKey(),
+    method: l.method || 'नगद',
+    note: l.note || l.details || '',
+    repayments: reps,
+    createdAt: l.createdAt || new Date().toISOString()
+  };
+}
+function loadLoans(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(LOAN_KEY) || '[]');
+    return Array.isArray(raw) ? raw.map(normalizeLoan) : [];
+  }catch(e){ return []; }
+}
+function saveLoans(){
+  localStorage.setItem(LOAN_KEY, JSON.stringify(loans));
+}
+function remaining(loan){
+  const paid = (loan.repayments || []).reduce((s, r) => s + Number(r.amount || 0), 0);
+  return Math.max(0, Math.round((Number(loan.amount || 0) - paid) * 100) / 100);
+}
+
 /* ================= THEME ================= */
 (function initTheme(){
-  const saved = localStorage.getItem('nn-theme') || 'light';
+  const saved = localStorage.getItem('da-theme') || 'light';
   document.documentElement.setAttribute('data-theme', saved);
   el('themeBtn').textContent = saved === 'dark' ? '☀️' : '🌙';
 })();
@@ -522,7 +655,7 @@ el('themeBtn').addEventListener('click', () => {
   const cur = document.documentElement.getAttribute('data-theme');
   const next = cur === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('nn-theme', next);
+  localStorage.setItem('da-theme', next);
   el('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
   drawChart();
 });
@@ -549,7 +682,7 @@ el('segType').addEventListener('click', e => {
   fillCategories(currentType);
 });
 
-/* ================= ADD / UPDATE ================= */
+/* ================= ADD / UPDATE TRANSACTION ================= */
 function addRecord(){
   const date = el('date').value;
   const name = el('name').value.trim();
@@ -630,6 +763,112 @@ function deleteRecord(id){
   toast('कारोबार हटाइयो 🗑️');
 }
 
+/* ================= LOANS ================= */
+function addLoan(){
+  const person = el('loanPerson').value.trim();
+  const amount = Number(el('loanAmount').value);
+  const date = el('loanDate').value;
+  const method = el('loanMethod').value;
+  const note = el('loanNote').value.trim();
+
+  if(!person){ toast('व्यक्तिको नाम लेख्नुहोस्।', 'err'); return; }
+  if(!date){ toast('मिति छान्नुहोस्।', 'err'); return; }
+  if(!Number.isFinite(amount) || amount <= 0){ toast('रकम सही रूपमा भर्नुहोस्।', 'err'); return; }
+
+  loans.push({
+    id: Date.now() + Math.random(),
+    person, amount, date, method, note,
+    repayments: [],
+    createdAt: new Date().toISOString()
+  });
+
+  saveLoans();
+  el('loanPerson').value = '';
+  el('loanAmount').value = '';
+  el('loanNote').value = '';
+  el('loanDate').value = todayKey();
+  render();
+  toast('सापटी सफलतापूर्वक थपियो ✅', 'ok');
+}
+
+function deleteLoan(id){
+  const loan = loans.find(l => l.id === id);
+  if(!loan) return;
+  const msg = loan.repayments.length
+    ? 'यो सापटी र यसका फिर्ता विवरण सबै हटाउने हो?'
+    : 'यो सापटी हटाउने हो?';
+  if(!confirm(msg)) return;
+
+  loans = loans.filter(l => l.id !== id);
+  saveLoans();
+  if(openRepayId === id) openRepayId = null;
+  render();
+  toast('सापटी हटाइयो 🗑️');
+}
+
+function openRepay(id){
+  openRepayId = id;
+  renderLoans();
+  const panel = document.getElementById('repay-' + id);
+  if(panel){
+    panel.style.display = 'block';
+    const amt = panel.querySelector('.repay-amount');
+    if(amt){
+      const loan = loans.find(l => l.id === id);
+      amt.value = remaining(loan).toFixed(2);
+      amt.focus();
+    }
+  }
+}
+
+function closeRepay(){
+  openRepayId = null;
+  renderLoans();
+}
+
+function saveRepayment(id){
+  const loan = loans.find(l => l.id === id);
+  if(!loan) return;
+  const panel = document.getElementById('repay-' + id);
+  if(!panel) return;
+
+  const amount = Number(panel.querySelector('.repay-amount').value);
+  const date = panel.querySelector('.repay-date').value;
+  const method = panel.querySelector('.repay-method').value;
+  const note = panel.querySelector('.repay-note').value.trim();
+  const rem = remaining(loan);
+
+  if(!date){ toast('मिति छान्नुहोस्।', 'err'); return; }
+  if(!Number.isFinite(amount) || amount <= 0){ toast('फिर्ता रकम सही भर्नुहोस्।', 'err'); return; }
+  if(amount > rem + 0.005){ toast('बाँकी रकम भन्दा बढी फिर्ता हुन सक्दैन।', 'err'); return; }
+
+  loan.repayments.push({
+    id: Date.now() + Math.random(),
+    date, amount, method, note,
+    createdAt: new Date().toISOString()
+  });
+
+  saveLoans();
+  openRepayId = null;
+  render();
+
+  const newRem = remaining(loan);
+  if(newRem <= 0.005) toast('सापटी पूरा चुक्ता भयो ✅', 'ok');
+  else toast('फिर्ता रकम थपियो ✅', 'ok');
+}
+
+function deleteRepayment(loanId, repId){
+  const loan = loans.find(l => l.id === loanId);
+  if(!loan) return;
+  if(!confirm('यो फिर्ता विवरण हटाउने हो?')) return;
+
+  loan.repayments = loan.repayments.filter(r => r.id !== repId);
+  saveLoans();
+  openRepayId = loanId;
+  render();
+  toast('फिर्ता विवरण हटाइयो 🗑️');
+}
+
 /* ================= FILTERING ================= */
 function filtered(){
   return transactions.filter(t => {
@@ -651,6 +890,7 @@ function filtered(){
 function render(){
   renderStats();
   renderTable();
+  renderLoans();
   drawChart();
   el('generated').textContent = new Date().toLocaleString('ne-NP');
 }
@@ -674,9 +914,12 @@ function renderStats(){
     }
   });
 
+  const loanOut = loans.reduce((s, l) => s + remaining(l), 0);
+
   el('sTodayIn').textContent  = moneyShort(todayIn);
   el('sTodayOut').textContent = moneyShort(todayOut);
   el('sMonthBal').textContent = moneyShort(monthIn - monthOut);
+  el('sLoanOut').textContent  = moneyShort(loanOut);
   el('sTotalBal').textContent = moneyShort(totalIn - totalOut);
 
   el('sMonthBal').style.color = (monthIn - monthOut) >= 0 ? 'var(--income)' : 'var(--expense)';
@@ -739,6 +982,107 @@ function renderTable(){
   el('tCount').textContent = data.length;
 }
 
+function renderLoans(){
+  const box = el('loanList');
+  if(!box) return;
+
+  const total = loans.reduce((s, l) => s + Number(l.amount || 0), 0);
+  const paidTotal = loans.reduce((s, l) => s + (Number(l.amount || 0) - remaining(l)), 0);
+  const outTotal = loans.reduce((s, l) => s + remaining(l), 0);
+
+  el('loanTotal').textContent = money(total);
+  el('loanPaid').textContent = money(paidTotal);
+  el('loanOut').textContent = money(outTotal);
+
+  if(loans.length === 0){
+    box.innerHTML = `<div class="empty"><span class="big">🤝</span>कुनै सापटी रेकर्ड छैन। माथिबाट सापटी दिनुहोस्।</div>`;
+    return;
+  }
+
+  const sorted = [...loans].sort((a,b) =>
+    b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt)
+  );
+
+  box.innerHTML = sorted.map(loan => {
+    const rem = remaining(loan);
+    const paid = Number(loan.amount || 0) - rem;
+    const settled = rem <= 0.005;
+    const open = openRepayId === loan.id;
+
+    const repsHtml = (loan.repayments || []).length ? `
+      <div class="repay-list">
+        <div style="font-weight:700;margin-bottom:4px;">फिर्ता विवरण:</div>
+        ${loan.repayments.slice().sort((a,b) => b.date.localeCompare(a.date)).map(r => `
+          <div class="repay-item">
+            <span>${esc(r.date)} • ${esc(r.method)} ${r.note ? '• ' + esc(r.note) : ''}</span>
+            <span>${money(r.amount)}
+              <button class="mini del" style="width:22px;height:22px;font-size:11px;vertical-align:middle;"
+                onclick="deleteRepayment('${loan.id}','${r.id}')">🗑️</button>
+            </span>
+          </div>`).join('')}
+      </div>` : '';
+
+    return `
+      <div class="loan-item">
+        <div class="loan-head">
+          <div>
+            <span class="loan-person">${esc(loan.person)}</span>
+            <span class="loan-date">${esc(loan.date)}</span>
+          </div>
+          <span class="loan-badge ${settled ? 'settled' : 'active'}">
+            ${settled ? 'चुक्ता' : 'बाँकी: ' + money(rem)}
+          </span>
+        </div>
+
+        <div class="loan-meta">
+          <span>कुल: ${money(loan.amount)}</span>
+          <span>फिर्ता: ${money(paid)}</span>
+          <span>माध्यम: ${esc(loan.method)}</span>
+          ${loan.note ? `<span>टिप्पणी: ${esc(loan.note)}</span>` : ''}
+        </div>
+
+        <div class="loan-actions">
+          ${!settled ? `<button class="btn btn-primary small" onclick="openRepay('${loan.id}')">फिर्ता थप्नुहोस्</button>` : ''}
+          <button class="btn btn-ghost small" onclick="deleteLoan('${loan.id}')">हटाउने</button>
+        </div>
+
+        <div class="repay-panel" id="repay-${loan.id}" style="display:${open ? 'block' : 'none'}">
+          <div class="form">
+            <div class="field">
+              <label>फिर्ता रकम (रु.)</label>
+              <input type="number" class="repay-amount" min="0.01" step="0.01" placeholder="0.00">
+            </div>
+            <div class="field">
+              <label>मिति</label>
+              <input type="date" class="repay-date" value="${todayKey()}">
+            </div>
+            <div class="field">
+              <label>माध्यम</label>
+              <select class="repay-method">
+                <option>नगद</option>
+                <option>eSewa</option>
+                <option>Khalti</option>
+                <option>बैंक / QR</option>
+                <option>कार्ड</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>टिप्पणी</label>
+              <input type="text" class="repay-note" placeholder="ऐच्छिक">
+            </div>
+            <div class="full" style="display:flex;gap:8px;">
+              <button class="btn btn-primary small" style="flex:1;" onclick="saveRepayment('${loan.id}')">
+                फिर्ता सेभ गर्नुहोस्
+              </button>
+              <button class="btn btn-ghost small" onclick="closeRepay()">रद्द</button>
+            </div>
+          </div>
+          ${repsHtml}
+        </div>
+      </div>`;
+  }).join('');
+}
+
 /* ================= CHART ================= */
 function rr(ctx, x, y, w, h, r){
   r = Math.min(r, w/2, h/2);
@@ -771,7 +1115,6 @@ function drawChart(){
   const inC    = cs.getPropertyValue('--income').trim()  || '#16a34a';
   const outC   = cs.getPropertyValue('--expense').trim() || '#e11d48';
 
-  // last 7 days
   const days = [];
   for(let i = 6; i >= 0; i--){
     const d = new Date();
@@ -791,7 +1134,6 @@ function drawChart(){
   const chH = H - padT - padB;
   const groupW = (W - padL - padR) / 7;
 
-  // gridlines
   ctx.strokeStyle = lineC;
   ctx.lineWidth = 1;
   for(let g = 0; g <= 2; g++){
@@ -892,20 +1234,33 @@ el('chips').addEventListener('click', e => {
 
 /* ================= TOOLS ================= */
 function clearAll(){
-  if(!confirm('सबै कारोबार स्थायी रूपमा हटाउने हो? यो कार्य फिर्ता हुँदैन।')) return;
+  if(!confirm('सबै कारोबार र सापटी डाटा स्थायी रूपमा हटाउने हो? यो कार्य फिर्ता हुँदैन।')) return;
   transactions = [];
+  loans = [];
   save();
+  saveLoans();
   render();
   toast('सबै डाटा हटाइयो 🗑️');
 }
 
 function backupData(){
-  if(transactions.length === 0){ toast('ब्याकअप गर्न डाटा छैन।', 'err'); return; }
-  const blob = new Blob([JSON.stringify(transactions, null, 2)], { type:'application/json' });
+  if(transactions.length === 0 && loans.length === 0){
+    toast('ब्याकअप गर्न डाटा छैन।', 'err');
+    return;
+  }
+
+  const payload = {
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    transactions,
+    loans
+  };
+
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `nabin-note-backup-${todayKey()}.json`;
+  a.download = `daily-account-backup-${todayKey()}.json`;
   a.click();
   URL.revokeObjectURL(url);
   toast('Backup डाउनलोड भयो 💾', 'ok');
@@ -919,21 +1274,50 @@ function restoreData(event){
   reader.onload = function(e){
     try{
       const imported = JSON.parse(e.target.result);
-      if(!Array.isArray(imported) || imported.length === 0) throw new Error('empty');
+      let trans = [], loanArr = [];
 
-      const valid = imported.filter(item =>
+      if(Array.isArray(imported)){
+        trans = imported;
+      } else if(imported && typeof imported === 'object'){
+        if(Array.isArray(imported.transactions)) trans = imported.transactions;
+        if(Array.isArray(imported.loans)) loanArr = imported.loans;
+      } else throw new Error('invalid');
+
+      const validTrans = trans.filter(item =>
         item && typeof item.date === 'string' &&
         typeof item.name === 'string' &&
         ['income','expense'].includes(item.type) &&
         Number.isFinite(Number(item.amount)) && Number(item.amount) > 0
       );
-      if(valid.length === 0) throw new Error('invalid');
 
-      if(confirm(`${valid.length} कारोबार थप्ने हो?`)){
+      const validLoans = loanArr.filter(l =>
+        l && typeof l.person === 'string' && l.person.trim() &&
+        Number.isFinite(Number(l.amount)) && Number(l.amount) > 0 &&
+        typeof l.date === 'string'
+      );
+
+      if(validTrans.length === 0 && validLoans.length === 0){
+        throw new Error('empty');
+      }
+
+      const msg = `Backup बाट ${validTrans.length} कारोबार र ${validLoans.length} सापटी थप्ने हो?`;
+      if(confirm(msg)){
         transactions = transactions.concat(
-          valid.map(item => normalize({ ...item, id: Date.now() + Math.random() }))
+          validTrans.map(item => normalize({ ...item, id: Date.now() + Math.random() }))
         );
-        save(); render();
+        loans = loans.concat(
+          validLoans.map(l => normalizeLoan({
+            ...l,
+            id: Date.now() + Math.random(),
+            repayments: (l.repayments || []).map(r => ({
+              ...r,
+              id: Date.now() + Math.random()
+            }))
+          }))
+        );
+        save();
+        saveLoans();
+        render();
         toast('Restore सफल भयो ✅', 'ok');
       }
     }catch(err){
@@ -968,7 +1352,7 @@ function exportCSV(){
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `nabin-note-${todayKey()}.csv`;
+  a.download = `daily-account-${todayKey()}.csv`;
   a.click();
   URL.revokeObjectURL(url);
   toast('CSV डाउनलोड भयो 📊', 'ok');
@@ -976,6 +1360,7 @@ function exportCSV(){
 
 /* ================= INIT ================= */
 el('date').value = todayKey();
+el('loanDate').value = todayKey();
 fillCategories('expense');
 fillFilterCategories();
 render();
