@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Account Statement</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 15px;
+  font-family: Arial, "Noto Sans Devanagari", sans-serif;
+  background: #f1f3f5;
+  color: #222;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px #ddd;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+input, select, button {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+  width: 100%;
+}
+
+button {
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.add-btn {
+  background: #087a42;
+  grid-column: span 2;
+}
+
+.filter-btn {
+  background: #1769aa;
+}
+
+.print-btn {
+  background: #333;
+}
+
+.backup-btn {
+  background: #7952a0;
+}
+
+.delete-btn {
+  background: #d62828;
+  padding: 7px;
+  font-size: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+th, td {
+  border: 1px solid #aaa;
+  padding: 9px 5px;
+  text-align: center;
+}
+
+th {
+  background: #152536;
+  color: white;
+}
+
+.income {
+  color: green;
+  font-weight: bold;
+}
+
+.expense {
+  color: #c62828;
+  font-weight: bold;
+}
+
+.summary {
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  padding: 12px;
+  margin-top: 18px;
+  line-height: 2;
+  font-weight: bold;
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.balance {
+  color: #c62828;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.empty {
+  text-align: center;
+  color: #888;
+  padding: 20px;
+}
+
+@media(max-width: 550px) {
+  body {
+    padding: 7px;
+  }
+
+  .container {
+    padding: 12px;
+  }
+
+  table {
+    font-size: 11px;
+  }
+
+  th, td {
+    padding: 7px 3px;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  .container {
+    box-shadow: none;
+    border: none;
+    width: 100%;
+    max-width: none;
+  }
+
+  .form, .toolbar, .filter-area,
+  .action-column {
+    display: none !important;
+  }
+
+  table {
+    font-size: 11px;
+  }
+
+  th {
+    background: #152536 !important;
+    color: white !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .summary {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Nabin Note - Account Statement</h2>
+
+<div class="subtitle">
+  दैनिक आम्दानी तथा खर्च विवरण<br>
+  Generated: <span id="generated"></span>
+</div>
+
+<hr>
+
+<h3>नयाँ कारोबार थप्नुहोस्</h3>
+
+<div class="form">
+
+<input type="date" id="date">
+
+<input type="text" id="name"
+placeholder="नाम / कारोबार गर्ने व्यक्ति">
+
+<input type="text" id="details"
+placeholder="विवरण">
+
+<select id="type">
+  <option value="income">आम्दानी (Income)</option>
+  <option value="expense">खर्च (Expense)</option>
+</select>
+
+<input type="number" id="amount"
+placeholder="रकम (रु.)" min="0.01" step="0.01">
+
+<button class="add-btn" onclick="addRecord()">
+  + कारोबार थप्नुहोस्
+</button>
+
+</div>
+
+<hr>
+
+<h3>Account Statement</h3>
+
+<div class="filter-area">
+  <label>मिति अनुसार विवरण हेर्नुहोस्:</label>
+  <div class="form">
+    <input type="date" id="filterDate">
+    <button class="filter-btn" onclick="showAll()">
+      सबै कारोबार
+    </button>
+  </div>
+</div>
+
+<table>
+<thead>
+<tr>
+  <th>क्र.सं.</th>
+  <th>मिति</th>
+  <th>विवरण</th>
+  <th>प्रकार</th>
+  <th>रकम (रु.)</th>
+  <th class="action-column">हटाउने</th>
+</tr>
+</thead>
+
+<tbody id="records">
+</tbody>
+</table>
+
+<div class="summary">
+
+<div>
+  <span>कुल आम्दानी:</span>
+  <span class="income" id="totalIncome">रु. 0.00</span>
+</div>
+
+<div>
+  <span>कुल खर्च:</span>
+  <span class="expense" id="totalExpense">रु. 0.00</span>
+</div>
+
+<hr>
+
+<div>
+  <span>बचत (Balance):</span>
+  <span class="balance" id="balance">रु. 0.00</span>
+</div>
+
+</div>
+
+<div class="toolbar">
+
+<button class="print-btn" onclick="window.print()">
+  Print / PDF
+</button>
+
+<button class="backup-btn" onclick="backupData()">
+  Backup
+</button>
+
+<button class="backup-btn"
+onclick="document.getElementById('restoreFile').click()">
+  Restore
+</button>
+
+<button class="delete-btn" onclick="clearAll()">
+  सबै डाटा हटाउने
+</button>
+
+<input type="file" id="restoreFile"
+accept=".json" style="display:none"
+onchange="restoreData(event)">
+
+</div>
+
+<p class="subtitle">
+  Official Account Statement | Daily Record
+</p>
+
+</div>
+
+<script>
+
+// स्थानीय डाटाबेस
+let transactions = JSON.parse(
+  localStorage.getItem("dailyAccounts") || "[]"
+);
+
+// आजको मिति
+function today() {
+  const d = new Date();
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,"0"),
+    String(d.getDate()).padStart(2,"0")
+  ].join("-");
+}
+
+document.getElementById("date").value = today();
+document.getElementById("filterDate").value = today();
+
+// रकमको ढाँचा
+function money(value) {
+  return "रु. " + Number(value).toFixed(2);
+}
+
+// मिति र समय
+function updateTime() {
+  document.getElementById("generated").textContent =
+    new Date().toLocaleString("ne-NP");
+}
+
+updateTime();
+
+// डाटा सुरक्षित गर्ने
+function saveData() {
+  localStorage.setItem(
+    "dailyAccounts",
+    JSON.stringify(transactions)
+  );
+}
+
+// नयाँ कारोबार थप्ने
+function addRecord() {
+
+  const date = document.getElementById("date").value;
+  const name = document.getElementById("name").value.trim();
+  const details = document.getElementById("details").value.trim();
+  const type = document.getElementById("type").value;
+  const amount = Number(document.getElementById("amount").value);
+
+  if (!date || !name || !details || amount <= 0 ||
+      !Number.isFinite(amount)) {
+    alert("कृपया सबै विवरण सही रूपमा भर्नुहोस्।");
+    return;
+  }
+
+  const record = {
+    id: Date.now() + Math.random(),
+    date,
+    name,
+    details,
+    type,
+    amount,
+    createdAt: new Date().toISOString()
+  };
+
+  transactions.push(record);
+
+  saveData();
+
+  document.getElementById("name").value = "";
+  document.getElementById("details").value = "";
+  document.getElementById("amount").value = "";
+
+  document.getElementById("filterDate").value = date;
+
+  render();
+
+  alert("कारोबार सफलतापूर्वक थपियो!");
+}
+
+// सबै कारोबार देखाउने
+function showAll() {
+  document.getElementById("filterDate").value = "";
+  render();
+}
+
+// विवरण देखाउने
+function render() {
+
+  const filterDate =
+    document.getElementById("filterDate").value;
+
+  let data = transactions.filter(item =>
+    !filterDate || item.date === filterDate
+  );
+
+  data.sort((a,b) =>
+    a.date.localeCompare(b.date)
+  );
+
+  const tbody = document.getElementById("records");
+  tbody.innerHTML = "";
+
+  let income = 0;
+  let expense = 0;
+
+  data.forEach((item,index) => {
+
+    if(item.type === "income") {
+      income += Number(item.amount);
+    } else {
+      expense += Number(item.amount);
+    }
+
+    const tr = document.createElement("tr");
+
+    const values = [
+      index + 1,
+      item.date,
+      item.name + " - " + item.details,
+      item.type === "income" ? "आम्दानी" : "खर्च",
+      money(item.amount)
+    ];
+
+    values.forEach((value,i) => {
+      const td = document.createElement("td");
+      td.textContent = value;
+
+      if(i === 3) {
+        td.className =
+          item.type === "income" ? "income" : "expense";
+      }
+
+      tr.appendChild(td);
+    });
+
+    const action = document.createElement("td");
+    action.className = "action-column";
+
+    const btn = document.createElement("button");
+    btn.className = "delete-btn";
+    btn.textContent = "हटाउने";
+    btn.onclick = () => deleteRecord(item.id);
+
+    action.appendChild(btn);
+    tr.appendChild(action);
+
+    tbody.appendChild(tr);
+  });
+
+  if(data.length === 0) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+
+    td.colSpan = 6;
+    td.className = "empty";
+    td.textContent = "कुनै कारोबार भेटिएन।";
+
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  }
+
+  document.getElementById("totalIncome").textContent =
+    money(income);
+
+  document.getElementById("totalExpense").textContent =
+    money(expense);
+
+  document.getElementById("balance").textContent =
+    money(income - expense);
+
+  updateTime();
+}
+
+// कारोबार हटाउने
+function deleteRecord(id) {
+
+  if(confirm("यो कारोबार हटाउने निश्चित हो?")) {
+
+    transactions = transactions.filter(
+      item => item.id !== id
+    );
+
+    saveData();
+    render();
+  }
+}
+
+// सबै डाटा हटाउने
+function clearAll() {
+
+  if(confirm("सबै कारोबार स्थायी रूपमा हटाउने हो?")) {
+
+    transactions = [];
+    saveData();
+    render();
+  }
+}
+
+// Backup डाउनलोड
+function backupData() {
+
+  const blob = new Blob(
+    [JSON.stringify(transactions,null,2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "account-backup.json";
+  a.click();
+
+  URL.revokeObjectURL(url);
+}
+
+// Backup Restore
+function restoreData(event) {
+
+  const file = event.target.files[0];
+
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    try {
+
+      const imported = JSON.parse(e.target.result);
+
+      if(!Array.isArray(imported) ||
+        !imported.every(item =>
+          item &&
+          typeof item.date === "string" &&
+          typeof item.name === "string" &&
+          typeof item.details === "string" &&
+          ["income","expense"].includes(item.type) &&
+          Number.isFinite(Number(item.amount)) &&
+          Number(item.amount) > 0
+        )) {
+        throw new Error("Invalid backup");
+      }
+
+      if(confirm("पुरानो डाटामा Backup थप्ने हो?")) {
+
+        transactions = transactions.concat(
+          imported.map(item => ({
+            ...item,
+            id: Date.now() + Math.random()
+          }))
+        );
+
+        saveData();
+        render();
+
+        alert("Backup Restore सफल भयो!");
+      }
+
+    } catch(error) {
+      alert("गलत Backup फाइल!");
+    }
+
+    event.target.value = "";
+  };
+
+  reader.readAsText(file);
+}
+
+// मिति परिवर्तन हुँदा
+document.getElementById("filterDate")
+.addEventListener("change", render);
+
+// सुरुमा विवरण देखाउने
+render();
+
+</script>
+
+</body>
+</html>
