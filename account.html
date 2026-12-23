@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>दैनिक व्यवहारिक खाता </title>
+<title>दैनिक खाता</title>
 
 <style>
 :root{
@@ -132,7 +132,6 @@ input:focus,select:focus{
 }
 input[type="date"]{cursor:pointer;}
 
-/* segmented control — 4 types */
 .seg{display:flex;gap:5px;background:var(--field);padding:5px;border-radius:12px;border:1px solid var(--line);}
 .seg-btn{
   flex:1;padding:9px 4px;border:none;border-radius:9px;background:transparent;
@@ -144,7 +143,6 @@ input[type="date"]{cursor:pointer;}
 .seg-btn.active[data-type="loan"]{background:var(--warn);color:#fff;box-shadow:0 4px 12px -4px var(--warn);}
 .seg-btn.active[data-type="debt"]{background:var(--debt);color:#fff;box-shadow:0 4px 12px -4px var(--debt);}
 
-/* person mode — hide category, method spans full */
 .form.person-mode .category-field{display:none;}
 .form.person-mode .method-field{grid-column:span 2;}
 
@@ -195,10 +193,8 @@ tbody tr:last-child td{border-bottom:none;}
 tbody tr:hover{background:var(--field);}
 tbody tr{transition:background .15s;}
 
-/* loan rows — yellow tint */
 tbody tr.row-loan{background:rgba(217,119,6,.06);}
 tbody tr.row-loan:hover{background:rgba(217,119,6,.13);}
-/* debt rows — blue tint */
 tbody tr.row-debt{background:rgba(37,99,235,.06);}
 tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
 [data-theme="dark"] tbody tr.row-loan{background:rgba(245,158,11,.08);}
@@ -220,7 +216,7 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
 .amt.out{color:var(--expense);}
 .amt.loan{color:var(--warn);}
 .amt.debt{color:var(--debt);}
-.amt.neutral{color:var(--debt);}
+.amt.neutral{color:var(--muted);}
 
 .cat-tag{
   display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;
@@ -232,7 +228,6 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
 .tsub.loan{color:var(--warn);font-weight:600;}
 .tsub.debt{color:var(--debt);font-weight:600;}
 .tsub.settled{color:var(--income);font-weight:600;}
-.tsub.neutral{color:var(--muted);font-weight:600;}
 
 .act{display:flex;gap:6px;justify-content:center;}
 .mini{
@@ -261,11 +256,6 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
 .summary .row span:first-child{color:var(--muted);font-weight:600;}
 .summary .row strong{font-size:15px;}
 .summary .total strong{font-size:17px;color:var(--brand);}
-.summary .note{
-  font-size:11.5px;color:var(--muted);margin-top:10px;padding-top:10px;
-  border-top:1px dashed var(--line);text-align:center;line-height:1.7;
-}
-.summary .note b{color:var(--text);}
 
 /* ---------- TOOLBAR ---------- */
 .toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
@@ -361,19 +351,17 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
 <body>
 <div class="app">
 
-  <!-- HEADER -->
   <header class="topbar">
     <div class="brand">
       <div class="logo">💰</div>
       <div>
         <h1>दैनिक खाता</h1>
-        <p>व्यवहारिक आम्दानी, खर्च, सापटी र ऋण व्यवस्थापन  </p>
+        <p>आम्दानी, खर्च, सापटी र ऋण व्यवस्थापन</p>
       </div>
     </div>
     <button class="icon-btn" id="themeBtn" title="Theme बदल्नुहोस्">🌙</button>
   </header>
 
-  <!-- STATS -->
   <section class="stats">
     <div class="stat in">
       <div class="lbl">📈 आजको आम्दानी</div>
@@ -384,11 +372,11 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
       <div class="val" id="sTodayOut">रु. 0</div>
     </div>
     <div class="stat loan">
-      <div class="lbl">🤝 सापटी </div>
+      <div class="lbl">🤝 सापटी बाँकी</div>
       <div class="val" id="sLoanOut">रु. 0</div>
     </div>
     <div class="stat debt">
-      <div class="lbl">📋 ऋण </div>
+      <div class="lbl">📋 ऋण बाँकी</div>
       <div class="val" id="sDebtOut">रु. 0</div>
     </div>
     <div class="stat">
@@ -398,7 +386,6 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
   </section>
 
   <div class="grid2">
-    <!-- FORM -->
     <section class="card form-card">
       <h3 id="formTitle">नयाँ कारोबार थप्नुहोस्</h3>
 
@@ -413,8 +400,8 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
           <div class="seg" id="segType">
             <button type="button" class="seg-btn active" data-type="expense">खर्च</button>
             <button type="button" class="seg-btn" data-type="income">आम्दानी</button>
-            <button type="button" class="seg-btn" data-type="loan">सापटी दिएको</button>
-            <button type="button" class="seg-btn" data-type="debt">ऋण लिएको</button>
+            <button type="button" class="seg-btn" data-type="loan">सापटी</button>
+            <button type="button" class="seg-btn" data-type="debt">ऋण</button>
           </div>
         </div>
 
@@ -460,7 +447,6 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
       </div>
     </section>
 
-    <!-- CHART -->
     <section class="card chart-card">
       <h3>पछिल्लो ७ दिनको गतिविधि</h3>
       <div class="chart-wrap">
@@ -475,7 +461,6 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
     </section>
   </div>
 
-  <!-- STATEMENT -->
   <section class="card">
     <h3>कारोबार विवरण</h3>
 
@@ -523,22 +508,15 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
     </div>
 
     <div class="summary">
-      <div class="row"><span>जम्मा आम्दानी </span><strong style="color:var(--income)" id="tIncome">रु. 0.00</strong></div>
-      <div class="row"><span>जम्मा खर्च </span><strong style="color:var(--expense)" id="tExpense">रु. 0.00</strong></div>
-      <div class="row"><span>सापटी </span><strong style="color:var(--warn)" id="tLoanOut">रु. 0.00</strong></div>
+      <div class="row"><span>जम्मा आम्दानी</span><strong style="color:var(--income)" id="tIncome">रु. 0.00</strong></div>
+      <div class="row"><span>जम्मा खर्च</span><strong style="color:var(--expense)" id="tExpense">रु. 0.00</strong></div>
+      <div class="row"><span>सापटी बाँकी</span><strong style="color:var(--warn)" id="tLoanOut">रु. 0.00</strong></div>
       <div class="row total"><span>कुल बचत</span><strong id="tBalance">रु. 0.00</strong></div>
-      <div class="row"><span>ऋण </span><strong style="color:var(--debt)" id="tDebtOut">रु. 0.00</strong></div>
-      <div class="row"><span>कुल कारोबार संख्या</span><strong id="tCount">0</strong></div>
-      <div class="note">
-        <b>सही सूत्र: कुल बचत = जम्मा आम्दानी − जम्मा खर्च − सापटी बाँकी</b><br>
-        • ऋण/सापटी लिएको रकम आम्दानी होइन → बचतमा नजोड्ने (ऋण बाँकी बढ्छ)।<br>
-        • ऋणको साँवा तिर्दा → ऋण बाँकी मात्र घट्छ, बचतमा असर गर्दैन।<br>
-        • सापटी दिएको रकम खर्च होइन → प्राप्त गर्न बाँकीमा राख्ने; फिर्ता पाउँदा नगद/बचतमा जोड्ने (+).
-      </div>
+      <div class="row"><span>ऋण बाँकी</span><strong style="color:var(--debt)" id="tDebtOut">रु. 0.00</strong></div>
+      <div class="row"><span>कारोबार संख्या</span><strong id="tCount">0</strong></div>
     </div>
   </section>
 
-  <!-- TOOLBAR -->
   <div class="toolbar no-print">
     <button class="btn btn-ghost" onclick="window.print()">🖨️ Print / PDF</button>
     <button class="btn btn-ghost" onclick="exportCSV()">📊 CSV Export</button>
@@ -552,12 +530,9 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
 
   <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreData(event)">
 
-  <p class="footer">
-    Daily Account Statement • <span id="generated"></span>
-  </p>
+  <p class="footer">Daily Account Statement • <span id="generated"></span></p>
 </div>
 
-<!-- RETURN / REPAY MODAL -->
 <div class="modal-overlay" id="returnModal">
   <div class="modal">
     <h4 id="returnModalTitle">सापटी फिर्ता</h4>
@@ -595,7 +570,7 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
 
       <div class="full" style="display:flex;gap:10px;">
         <button class="btn btn-warn" id="returnBtn" style="flex:1;" onclick="saveReturn()">
-          ↩️ फिर्ता सेभ गर्नुहोस्
+          ↩️ सेभ गर्नुहोस्
         </button>
         <button class="btn btn-ghost" onclick="closeReturnModal()">रद्द</button>
       </div>
@@ -616,10 +591,10 @@ const CATS = {
 const TYPE_LABEL = {
   income: 'आम्दानी',
   expense: 'खर्च',
-  loan: 'सापटी दिएको',
+  loan: 'सापटी',
   loan_return: 'सापटी फिर्ता',
-  debt: 'ऋण लिएको',
-  debt_return: 'ऋण साँवा भुक्तानी'
+  debt: 'ऋण',
+  debt_return: 'ऋण भुक्तानी'
 };
 const VALID_TYPES = ['income','expense','loan','loan_return','debt','debt_return'];
 
@@ -648,7 +623,6 @@ function moneyShort(v){
 function esc(s){
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
 function toast(msg, type){
   const t = el('toast');
   t.textContent = msg;
@@ -662,15 +636,13 @@ function normalize(r){
   const type = VALID_TYPES.includes(r.type) ? r.type : 'expense';
   const id = r.id ?? (Date.now() + Math.random());
   const isLoanOrDebt = type === 'loan' || type === 'debt';
-
   let parentId = r.parentId ?? r.loanId ?? null;
   if(isLoanOrDebt) parentId = id;
 
   const defaultCat =
     type === 'loan' ? 'सापटी' :
     type === 'debt' ? 'ऋण' :
-    (type === 'loan_return' || type === 'debt_return') ? 'सापटी' :
-    'अन्य';
+    (type === 'loan_return' || type === 'debt_return') ? 'सापटी' : 'अन्य';
 
   return {
     id,
@@ -695,7 +667,7 @@ function save(){
   localStorage.setItem(STORE_KEY, JSON.stringify(transactions));
 }
 
-/* ================= LOAN / DEBT CALCULATIONS ================= */
+/* ================= LOAN / DEBT ================= */
 function remainingOf(parentId, parentType){
   const parent = transactions.find(t => t.id === parentId && t.type === parentType);
   if(!parent) return 0;
@@ -705,39 +677,25 @@ function remainingOf(parentId, parentType){
     .reduce((s, t) => s + Number(t.amount || 0), 0);
   return Math.max(0, Math.round((Number(parent.amount) - paid) * 100) / 100);
 }
-function loanRemaining(loanId){ return remainingOf(loanId, 'loan'); }
-function debtRemaining(debtId){ return remainingOf(debtId, 'debt'); }
-
+const loanRemaining = id => remainingOf(id, 'loan');
+const debtRemaining = id => remainingOf(id, 'debt');
 function totalLoanOutstanding(){
-  return transactions
-    .filter(t => t.type === 'loan')
-    .reduce((s, t) => s + loanRemaining(t.id), 0);
+  return transactions.filter(t => t.type === 'loan').reduce((s,t) => s + loanRemaining(t.id), 0);
 }
 function totalDebtOutstanding(){
-  return transactions
-    .filter(t => t.type === 'debt')
-    .reduce((s, t) => s + debtRemaining(t.id), 0);
+  return transactions.filter(t => t.type === 'debt').reduce((s,t) => s + debtRemaining(t.id), 0);
 }
 
-/* ================= BALANCE (स्क्रिनसट अनुसार सही सूत्र) ================= */
-/*
-  जम्मा आम्दानी        -> जोड्ने (+)
-  जम्मा खर्च           -> घटाउने (−)
-  ऋण / सापटी लिएको    -> बचतमा नजोड्ने (0) ; ऋण बाँकी बढ्छ
-  ऋण तिरेको साँवा      -> ऋण बाँकी घटाउने (0 बचतमा) ; बचतमा असर नगर्ने
-  सापटी दिएको          -> खर्च होइन; प्राप्त गर्न बाँकीमा राख्ने (− बचत/नगदबाट बाहिर)
-  सापटी फिर्ता पाएको  -> नगदमा जोड्ने (+ बचत)
-  कुल बचत = आम्दानी − खर्च − सापटी बाँकी
-*/
+/* ================= BALANCE (internal) ================= */
 function balanceOf(list){
   let bal = 0;
   list.forEach(t => {
     const a = Number(t.amount) || 0;
     if(t.type === 'income') bal += a;
     else if(t.type === 'expense') bal -= a;
-    else if(t.type === 'loan') bal -= a;        // सापटी दिएको (प्राप्त गर्न बाँकी)
-    else if(t.type === 'loan_return') bal += a; // सापटी फिर्ता (नगदमा जोड्ने)
-    // debt / debt_return -> बचतमा 0 असर
+    else if(t.type === 'loan') bal -= a;
+    else if(t.type === 'loan_return') bal += a;
+    // debt / debt_return -> no effect on balance
   });
   return bal;
 }
@@ -758,7 +716,7 @@ el('themeBtn').addEventListener('click', () => {
   drawChart();
 });
 
-/* ================= CATEGORY SELECTS ================= */
+/* ================= CATEGORY ================= */
 function fillCategories(type, keep){
   const sel = el('category');
   if(type === 'loan' || type === 'debt') return;
@@ -773,17 +731,17 @@ function fillFilterCategories(){
     all.map(c => `<option value="${c}">${c}</option>`).join('');
 }
 
-/* ================= TYPE SEGMENT ================= */
+/* ================= TYPE ================= */
 function updateFormForType(){
   const isPersonType = currentType === 'loan' || currentType === 'debt';
   el('mainForm').classList.toggle('person-mode', isPersonType);
 
   if(currentType === 'loan'){
-    el('nameLabel').textContent = 'व्यक्तिको नाम (सापटी पाउने)';
+    el('nameLabel').textContent = 'व्यक्तिको नाम';
     el('name').placeholder = 'जसलाई सापटी दिनुभयो';
   } else if(currentType === 'debt'){
-    el('nameLabel').textContent = 'व्यक्तिको नाम (ऋण दिने)';
-    el('name').placeholder = 'जसबाट ऋण/सापटी लिनुभयो';
+    el('nameLabel').textContent = 'व्यक्तिको नाम';
+    el('name').placeholder = 'जसबाट ऋण लिनुभयो';
   } else {
     el('nameLabel').textContent = 'नाम / स्रोत';
     el('name').placeholder = 'जस्तै: पसल, तलब';
@@ -793,11 +751,7 @@ function updateFormForType(){
 el('segType').addEventListener('click', e => {
   const btn = e.target.closest('.seg-btn');
   if(!btn) return;
-
-  if(editingId){
-    toast('सम्पादन गर्दा प्रकार परिवर्तन गर्न मिल्दैन। रद्द गरेर पुनः थप्नुहोस्।', 'err');
-    return;
-  }
+  if(editingId){ toast('सम्पादन गर्दा प्रकार परिवर्तन गर्न मिल्दैन।', 'err'); return; }
 
   currentType = btn.dataset.type;
   document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
@@ -822,8 +776,7 @@ function addRecord(){
     if(rec){
       const catForType =
         rec.type === 'loan' ? 'सापटी' :
-        rec.type === 'debt' ? 'ऋण' :
-        el('category').value;
+        rec.type === 'debt' ? 'ऋण' : el('category').value;
       Object.assign(rec, { date, name, details, category: catForType, method, amount });
     }
     toast('कारोबार अपडेट भयो ✅', 'ok');
@@ -833,29 +786,25 @@ function addRecord(){
     const isPersonType = currentType === 'loan' || currentType === 'debt';
     const catForType =
       currentType === 'loan' ? 'सापटी' :
-      currentType === 'debt' ? 'ऋण' :
-      el('category').value;
+      currentType === 'debt' ? 'ऋण' : el('category').value;
 
-    const rec = {
-      id,
-      date, name, details,
-      category: catForType,
-      method,
-      type: currentType,
-      amount,
+    transactions.push({
+      id, date, name, details,
+      category: catForType, method,
+      type: currentType, amount,
       parentId: isPersonType ? id : null,
       createdAt: new Date().toISOString()
-    };
-    transactions.push(rec);
+    });
     toast(
-      currentType === 'loan' ? 'सापटी (प्राप्त गर्न बाँकी) थपियो ✅' :
-      currentType === 'debt' ? 'ऋण (तिर्न बाँकी) थपियो ✅' :
+      currentType === 'loan' ? 'सापटी थपियो ✅' :
+      currentType === 'debt' ? 'ऋण थपियो ✅' :
       'कारोबार सफलतापूर्वक थपियो ✅',
       'ok'
     );
     resetForm();
   }
 
+  localStorage.setItem('da-method', method);
   save();
   render();
 }
@@ -880,7 +829,7 @@ function startEdit(id){
   const rec = transactions.find(t => t.id === id);
   if(!rec) return;
   if(rec.type === 'loan_return' || rec.type === 'debt_return'){
-    toast('फिर्ता/साँवा विवरण सम्पादन गर्न मिल्दैन। हटाएर पुनः थप्नुहोस्।', 'err');
+    toast('फिर्ता विवरण सम्पादन गर्न मिल्दैन। हटाएर पुनः थप्नुहोस्।', 'err');
     return;
   }
 
@@ -902,7 +851,6 @@ function startEdit(id){
   el('saveBtn').innerHTML = '✏️ अपडेट गर्नुहोस्';
   el('cancelBtn').style.display = 'inline-flex';
   el('formTitle').textContent = 'कारोबार सम्पादन';
-
   el('name').scrollIntoView({ behavior:'smooth', block:'center' });
 }
 
@@ -911,25 +859,15 @@ function deleteRecord(id){
   if(!rec) return;
 
   if(rec.type === 'loan'){
-    const hasReturns = transactions.some(t => t.type === 'loan_return' && t.parentId === id);
-    const msg = hasReturns
-      ? 'यो सापटी र यसका सबै फिर्ता विवरण हटाउने हो?'
-      : 'यो सापटी हटाउने हो?';
-    if(!confirm(msg)) return;
-    transactions = transactions.filter(t =>
-      !(t.id === id || (t.type === 'loan_return' && t.parentId === id))
-    );
+    const has = transactions.some(t => t.type === 'loan_return' && t.parentId === id);
+    if(!confirm(has ? 'यो सापटी र यसका सबै फिर्ता विवरण हटाउने हो?' : 'यो सापटी हटाउने हो?')) return;
+    transactions = transactions.filter(t => !(t.id === id || (t.type === 'loan_return' && t.parentId === id)));
   } else if(rec.type === 'debt'){
-    const hasReturns = transactions.some(t => t.type === 'debt_return' && t.parentId === id);
-    const msg = hasReturns
-      ? 'यो ऋण र यसका सबै साँवा भुक्तानी विवरण हटाउने हो?'
-      : 'यो ऋण हटाउने हो?';
-    if(!confirm(msg)) return;
-    transactions = transactions.filter(t =>
-      !(t.id === id || (t.type === 'debt_return' && t.parentId === id))
-    );
+    const has = transactions.some(t => t.type === 'debt_return' && t.parentId === id);
+    if(!confirm(has ? 'यो ऋण र यसका सबै भुक्तानी विवरण हटाउने हो?' : 'यो ऋण हटाउने हो?')) return;
+    transactions = transactions.filter(t => !(t.id === id || (t.type === 'debt_return' && t.parentId === id)));
   } else if(rec.type === 'loan_return' || rec.type === 'debt_return'){
-    if(!confirm('यो फिर्ता/साँवा विवरण हटाउने हो? बाँकी रकम पुनः बढ्नेछ।')) return;
+    if(!confirm('यो फिर्ता विवरण हटाउने हो?')) return;
     transactions = transactions.filter(t => t.id !== id);
   } else {
     if(!confirm('यो कारोबार हटाउने हो?')) return;
@@ -941,7 +879,7 @@ function deleteRecord(id){
   toast('हटाइयो 🗑️');
 }
 
-/* ================= RETURN / REPAY MODAL ================= */
+/* ================= RETURN / REPAY ================= */
 function openReturn(parentId, parentType){
   const parent = transactions.find(t => t.id === parentId && t.type === parentType);
   if(!parent) return;
@@ -952,15 +890,11 @@ function openReturn(parentId, parentType){
   currentReturnParentType = parentType;
 
   const isLoan = parentType === 'loan';
-
   el('returnModalTitle').textContent =
-    (isLoan ? 'सापटी फिर्ता (नगदमा जोडिने) — ' : 'ऋण साँवा भुक्तानी (ऋण बाँकी घट्ने) — ') + parent.name;
-
+    (isLoan ? 'सापटी फिर्ता — ' : 'ऋण भुक्तानी — ') + parent.name;
   el('returnRemainingBox').className = 'remaining-box ' + (isLoan ? 'loan' : 'debt');
   el('returnBtn').className = 'btn ' + (isLoan ? 'btn-warn' : 'btn-debt');
-  el('returnBtn').innerHTML = isLoan
-    ? '↩️ सापटी फिर्ता सेभ गर्नुहोस्'
-    : '💳 साँवा भुक्तानी सेभ गर्नुहोस्';
+  el('returnBtn').innerHTML = isLoan ? '↩️ फिर्ता सेभ गर्नुहोस्' : '💳 भुक्तानी सेभ गर्नुहोस्';
 
   el('returnRemaining').textContent = money(rem);
   el('returnAmount').value = rem.toFixed(2);
@@ -979,7 +913,6 @@ function closeReturnModal(){
 
 function saveReturn(){
   if(!currentReturnParentId || !currentReturnParentType) return;
-
   const parent = transactions.find(
     t => t.id === currentReturnParentId && t.type === currentReturnParentType
   );
@@ -996,17 +929,13 @@ function saveReturn(){
   if(amount > rem + 0.005){ toast('बाँकी रकम भन्दा बढी हुन सक्दैन।', 'err'); return; }
 
   const returnType = currentReturnParentType === 'loan' ? 'loan_return' : 'debt_return';
-
   transactions.push({
     id: Date.now() + Math.random(),
     type: returnType,
     parentId: currentReturnParentId,
-    date,
-    name: parent.name,
+    date, name: parent.name,
     category: currentReturnParentType === 'loan' ? 'सापटी' : 'ऋण',
-    details: note,
-    method,
-    amount,
+    details: note, method, amount,
     createdAt: new Date().toISOString()
   });
 
@@ -1016,14 +945,11 @@ function saveReturn(){
   render();
 
   const newRem = remainingOf(parent.id, parent.type);
-  if(newRem <= 0.005){
-    toast(wasLoan ? 'सापटी पूरा फिर्ता भयो — बचतमा जोडियो ✅' : 'ऋण पूरा चुक्ता भयो — ऋण बाँकी ० ✅', 'ok');
-  } else {
-    toast(wasLoan ? 'सापटी फिर्ता थपियो — नगद/बचतमा जोडियो ✅' : 'ऋण साँवा भुक्तानी थपियो — ऋण बाँकी घट्यो ✅', 'ok');
-  }
+  if(newRem <= 0.005) toast(wasLoan ? 'सापटी पूरा चुक्ता भयो ✅' : 'ऋण पूरा चुक्ता भयो ✅', 'ok');
+  else toast(wasLoan ? 'फिर्ता रकम थपियो ✅' : 'भुक्तानी थपियो ✅', 'ok');
 }
 
-/* ================= FILTERING ================= */
+/* ================= FILTER ================= */
 function filtered(){
   return transactions.filter(t => {
     if(filter.from && t.date < filter.from) return false;
@@ -1042,9 +968,7 @@ function filtered(){
       if(!s.includes(filter.q.toLowerCase())) return false;
     }
     return true;
-  }).sort((a,b) =>
-    b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt)
-  );
+  }).sort((a,b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt));
 }
 
 /* ================= RENDER ================= */
@@ -1057,7 +981,6 @@ function render(){
 
 function renderStats(){
   const tk = todayKey();
-
   let todayIn = 0, todayOut = 0;
   transactions.forEach(t => {
     const a = Number(t.amount) || 0;
@@ -1074,7 +997,6 @@ function renderStats(){
   el('sLoanOut').textContent  = moneyShort(loanOut);
   el('sDebtOut').textContent  = moneyShort(debtOut);
   el('sTotalBal').textContent = moneyShort(bal);
-
   el('sTotalBal').style.color = bal >= 0 ? 'var(--income)' : 'var(--expense)';
 }
 
@@ -1099,46 +1021,38 @@ function renderTable(){
     if(item.type === 'income') badgeCls += 'in';
     else if(item.type === 'expense') badgeCls += 'out';
     else if(isLoanRow) badgeCls += 'loan';
-    else if(isDebtRow) badgeCls += 'debt';
+    else badgeCls += 'debt';
 
-    /*
-      बचतमा प्रभाव अनुसार चिन्ह:
-      + = बचत बढ्ने (आम्दानी, सापटी फिर्ता)
-      − = बचत घट्ने (खर्च, सापटी दिएको)
-      0 = बचतमा असर नगर्ने (ऋण लिएको, ऋण साँवा भुक्तानी)
-    */
     let amtCls = 'amt ';
     let amtPrefix = '';
-    if(item.type === 'income'){ amtCls += 'in'; amtPrefix = '+ '; }
-    else if(item.type === 'expense'){ amtCls += 'out'; amtPrefix = '− '; }
-    else if(item.type === 'loan'){ amtCls += 'loan'; amtPrefix = '− '; }
-    else if(item.type === 'loan_return'){ amtCls += 'in'; amtPrefix = '+ '; }
-    else if(item.type === 'debt'){ amtCls += 'neutral'; amtPrefix = '↔ '; }
-    else if(item.type === 'debt_return'){ amtCls += 'neutral'; amtPrefix = '↔ '; }
+    switch(item.type){
+      case 'income': amtCls += 'in'; amtPrefix = '+ '; break;
+      case 'expense': amtCls += 'out'; amtPrefix = '− '; break;
+      case 'loan': amtCls += 'loan'; amtPrefix = '− '; break;
+      case 'loan_return': amtCls += 'in'; amtPrefix = '+ '; break;
+      case 'debt': amtCls += 'debt'; break;
+      case 'debt_return': amtCls += 'debt'; break;
+    }
 
     let nameHtml = `<div class="tname">${esc(item.name)}</div>`;
 
     if(item.type === 'loan'){
       const rem = loanRemaining(item.id);
-      if(rem <= 0.005){
-        nameHtml += `<div class="tsub settled">✓ चुक्ता</div>`;
-      } else {
-        nameHtml += `<div class="tsub loan">प्राप्त गर्न बाँकी: ${money(rem)}</div>`;
-      }
+      nameHtml += rem <= 0.005
+        ? `<div class="tsub settled">✓ चुक्ता</div>`
+        : `<div class="tsub loan">बाँकी: ${money(rem)}</div>`;
       if(item.details) nameHtml += `<div class="tsub">${esc(item.details)}</div>`;
     } else if(item.type === 'debt'){
       const rem = debtRemaining(item.id);
-      if(rem <= 0.005){
-        nameHtml += `<div class="tsub settled">✓ चुक्ता</div>`;
-      } else {
-        nameHtml += `<div class="tsub debt">तिर्न बाँकी: ${money(rem)}</div>`;
-      }
+      nameHtml += rem <= 0.005
+        ? `<div class="tsub settled">✓ चुक्ता</div>`
+        : `<div class="tsub debt">बाँकी: ${money(rem)}</div>`;
       if(item.details) nameHtml += `<div class="tsub">${esc(item.details)}</div>`;
     } else if(item.type === 'loan_return'){
-      nameHtml += `<div class="tsub loan">सापटी फिर्ता — नगद/बचतमा जोडियो</div>`;
+      nameHtml += `<div class="tsub loan">फिर्ता</div>`;
       if(item.details) nameHtml += `<div class="tsub">${esc(item.details)}</div>`;
     } else if(item.type === 'debt_return'){
-      nameHtml += `<div class="tsub neutral">ऋण साँवा भुक्तानी — ऋण बाँकी घट्यो (बचतमा असर नगर्ने)</div>`;
+      nameHtml += `<div class="tsub debt">भुक्तानी</div>`;
       if(item.details) nameHtml += `<div class="tsub">${esc(item.details)}</div>`;
     } else {
       nameHtml += `<span class="cat-tag">${esc(item.category)}</span>`;
@@ -1151,19 +1065,15 @@ function renderTable(){
       <td>${nameHtml}</td>
       <td><span class="${badgeCls}">${TYPE_LABEL[item.type] || item.type}</span></td>
       <td style="font-size:12px;color:var(--muted)">${esc(item.method)}</td>
-      <td style="text-align:right">
-        <span class="${amtCls}">${amtPrefix}${money(item.amount)}</span>
-      </td>
-      <td class="no-print">
-        <div class="act"></div>
-      </td>`;
+      <td style="text-align:right"><span class="${amtCls}">${amtPrefix}${money(item.amount)}</span></td>
+      <td class="no-print"><div class="act"></div></td>`;
 
     const actBox = tr.querySelector('.act');
 
     if(item.type === 'loan' && loanRemaining(item.id) > 0.005){
       const b = document.createElement('button');
       b.className = 'mini ret';
-      b.title = 'सापटी फिर्ता थप्नुहोस् (नगदमा जोड्ने)';
+      b.title = 'सापटी फिर्ता थप्नुहोस्';
       b.textContent = '↩️';
       b.onclick = () => openReturn(item.id, 'loan');
       actBox.appendChild(b);
@@ -1171,12 +1081,11 @@ function renderTable(){
     if(item.type === 'debt' && debtRemaining(item.id) > 0.005){
       const b = document.createElement('button');
       b.className = 'mini ret-debt';
-      b.title = 'ऋण साँवा भुक्तानी थप्नुहोस् (ऋण बाँकी घटाउने)';
+      b.title = 'ऋण भुक्तानी थप्नुहोस्';
       b.textContent = '💳';
       b.onclick = () => openReturn(item.id, 'debt');
       actBox.appendChild(b);
     }
-
     if(item.type !== 'loan_return' && item.type !== 'debt_return'){
       const b = document.createElement('button');
       b.className = 'mini';
@@ -1197,11 +1106,7 @@ function renderTable(){
   });
 
   if(data.length === 0){
-    tbody.innerHTML = `
-      <tr><td colspan="7" class="empty">
-        <span class="big">📭</span>
-        कुनै कारोबार भेटिएन। माथिबाट नयाँ थप्नुहोस्।
-      </td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="empty"><span class="big">📭</span>कुनै कारोबार भेटिएन। माथिबाट नयाँ थप्नुहोस्।</td></tr>`;
   }
 
   el('tIncome').textContent  = money(income);
@@ -1253,7 +1158,7 @@ function drawChart(){
   for(let i = 6; i >= 0; i--){
     const d = new Date();
     d.setDate(d.getDate() - i);
-    days.push({ key: dayKey(d), label: NEP_DAYS[d.getDay()], income: 0, expense: 0, loan: 0, debt: 0 });
+    days.push({ key: dayKey(d), label: NEP_DAYS[d.getDay()], income:0, expense:0, loan:0, debt:0 });
   }
   transactions.forEach(t => {
     const day = days.find(x => x.key === t.date);
@@ -1285,14 +1190,12 @@ function drawChart(){
 
   days.forEach((d, i) => {
     const cx = padL + i * groupW + groupW / 2;
-
     const bars = [
       { v: d.income,  color: inC,   offset: -(barW + gap) * 1.5 },
       { v: d.expense, color: outC,  offset: -(barW + gap) * 0.5 },
       { v: d.loan,    color: loanC, offset: +(barW + gap) * 0.5 },
       { v: d.debt,    color: debtC, offset: +(barW + gap) * 1.5 }
     ];
-
     bars.forEach(b => {
       const h = (b.v / maxV) * chH;
       if(h > 0){
@@ -1353,22 +1256,17 @@ el('chips').addEventListener('click', e => {
   const now = new Date();
   let from = '', to = '';
 
-  if(r === 'today'){
-    from = to = todayKey();
-  } else if(r === 'week'){
-    const d = new Date();
-    d.setDate(d.getDate() - 6);
-    from = dayKey(d);
-    to = todayKey();
+  if(r === 'today'){ from = to = todayKey(); }
+  else if(r === 'week'){
+    const d = new Date(); d.setDate(d.getDate() - 6);
+    from = dayKey(d); to = todayKey();
   } else if(r === 'month'){
     from = dayKey(new Date(now.getFullYear(), now.getMonth(), 1));
     to = todayKey();
   }
 
-  filter.from = from;
-  filter.to = to;
-  el('fFrom').value = from;
-  el('fTo').value = to;
+  filter.from = from; filter.to = to;
+  el('fFrom').value = from; el('fTo').value = to;
   renderTable();
 });
 
@@ -1383,13 +1281,7 @@ function clearAll(){
 
 function backupData(){
   if(transactions.length === 0){ toast('ब्याकअप गर्न डाटा छैन।', 'err'); return; }
-
-  const payload = {
-    version: 6,
-    exportedAt: new Date().toISOString(),
-    transactions
-  };
-
+  const payload = { version: 6, exportedAt: new Date().toISOString(), transactions };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -1402,35 +1294,21 @@ function backupData(){
 
 function migrateOldBackup(obj){
   const result = [];
-  if(Array.isArray(obj.transactions)){
-    obj.transactions.forEach(t => result.push(t));
-  }
+  if(Array.isArray(obj.transactions)) obj.transactions.forEach(t => result.push(t));
   if(Array.isArray(obj.loans)){
     obj.loans.forEach(l => {
       const loanId = l.id || (Date.now() + Math.random());
       const person = l.person || l.name || '—';
       result.push({
-        type: 'loan',
-        parentId: loanId,
-        date: l.date,
-        name: person,
-        category: 'सापटी',
-        details: l.note || '',
-        amount: Number(l.amount) || 0,
-        method: l.method || 'नगद',
-        createdAt: l.createdAt || new Date().toISOString()
+        type:'loan', parentId:loanId, date:l.date, name:person,
+        category:'सापटी', details:l.note || '', amount:Number(l.amount) || 0,
+        method:l.method || 'नगद', createdAt:l.createdAt || new Date().toISOString()
       });
       (l.repayments || []).forEach(r => {
         result.push({
-          type: 'loan_return',
-          parentId: loanId,
-          date: r.date,
-          name: person,
-          category: 'सापटी',
-          details: r.note || '',
-          amount: Number(r.amount) || 0,
-          method: r.method || 'नगद',
-          createdAt: r.createdAt || new Date().toISOString()
+          type:'loan_return', parentId:loanId, date:r.date, name:person,
+          category:'सापटी', details:r.note || '', amount:Number(r.amount) || 0,
+          method:r.method || 'नगद', createdAt:r.createdAt || new Date().toISOString()
         });
       });
     });
@@ -1448,9 +1326,8 @@ function restoreData(event){
       const imported = JSON.parse(e.target.result);
       let incoming = [];
 
-      if(Array.isArray(imported)){
-        incoming = imported;
-      } else if(imported && typeof imported === 'object'){
+      if(Array.isArray(imported)) incoming = imported;
+      else if(imported && typeof imported === 'object'){
         if(Array.isArray(imported.transactions) || Array.isArray(imported.loans)){
           incoming = migrateOldBackup(imported);
         }
@@ -1462,7 +1339,6 @@ function restoreData(event){
         VALID_TYPES.includes(item.type) &&
         Number.isFinite(Number(item.amount)) && Number(item.amount) > 0
       );
-
       if(valid.length === 0) throw new Error('empty');
 
       if(confirm(`${valid.length} कारोबार थप्ने हो?`)){
@@ -1470,25 +1346,19 @@ function restoreData(event){
         const prepared = valid.map(item => {
           const newId = Date.now() + Math.random();
           if(item.type === 'loan' || item.type === 'debt'){
-            const oldId = item.id;
-            if(oldId) idMap[oldId] = newId;
-            return normalize({ ...item, id: newId, parentId: newId });
+            if(item.id) idMap[item.id] = newId;
+            return normalize({ ...item, id:newId, parentId:newId });
           }
-          return normalize({ ...item, id: newId });
+          return normalize({ ...item, id:newId });
         });
-
         prepared.forEach(item => {
           if(item.type === 'loan_return' || item.type === 'debt_return'){
-            const oldParentId = item.parentId;
-            if(oldParentId && idMap[oldParentId]){
-              item.parentId = idMap[oldParentId];
-            }
+            if(item.parentId && idMap[item.parentId]) item.parentId = idMap[item.parentId];
           }
         });
 
         transactions = transactions.concat(prepared);
-        save();
-        render();
+        save(); render();
         toast('Restore सफल भयो ✅', 'ok');
       }
     }catch(err){
@@ -1505,16 +1375,9 @@ function exportCSV(){
 
   const head = ['क्र.सं.','मिति','नाम','विवरण','श्रेणी','प्रकार','माध्यम','रकम'];
   const rows = data.map((t, i) => [
-    i + 1,
-    t.date,
-    t.name,
-    t.details,
-    t.category,
-    TYPE_LABEL[t.type] || t.type,
-    t.method,
-    Number(t.amount).toFixed(2)
+    i + 1, t.date, t.name, t.details, t.category,
+    TYPE_LABEL[t.type] || t.type, t.method, Number(t.amount).toFixed(2)
   ]);
-
   const csv = [head, ...rows]
     .map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(','))
     .join('\n');
@@ -1534,10 +1397,24 @@ el('date').value = todayKey();
 fillCategories('expense');
 fillFilterCategories();
 updateFormForType();
+
+const savedMethod = localStorage.getItem('da-method');
+if(savedMethod && [...el('method').options].some(o => o.value === savedMethod)){
+  el('method').value = savedMethod;
+}
+
 render();
 
 el('returnModal').addEventListener('click', e => {
   if(e.target === el('returnModal')) closeReturnModal();
+});
+
+/* Enter key = quick add */
+el('mainForm').addEventListener('keydown', e => {
+  if(e.key === 'Enter' && e.target.tagName === 'INPUT'){
+    e.preventDefault();
+    addRecord();
+  }
 });
 </script>
 </body>
