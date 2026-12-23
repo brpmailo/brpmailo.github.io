@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>दैनिक खाता — आम्दानी, खर्च, सापटी र ऋण</title>
+<title>दैनिक व्यवहारिक खाता </title>
 
 <style>
 :root{
@@ -367,7 +367,7 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
       <div class="logo">💰</div>
       <div>
         <h1>दैनिक खाता</h1>
-        <p>आम्दानी, खर्च, सापटी र ऋण व्यवस्थापन</p>
+        <p>व्यवहारिक आम्दानी, खर्च, सापटी र ऋण व्यवस्थापन  </p>
       </div>
     </div>
     <button class="icon-btn" id="themeBtn" title="Theme बदल्नुहोस्">🌙</button>
@@ -384,11 +384,11 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
       <div class="val" id="sTodayOut">रु. 0</div>
     </div>
     <div class="stat loan">
-      <div class="lbl">🤝 सापटी बाँकी (प्राप्त गर्न)</div>
+      <div class="lbl">🤝 सापटी </div>
       <div class="val" id="sLoanOut">रु. 0</div>
     </div>
     <div class="stat debt">
-      <div class="lbl">📋 ऋण बाँकी (तिर्न)</div>
+      <div class="lbl">📋 ऋण </div>
       <div class="val" id="sDebtOut">रु. 0</div>
     </div>
     <div class="stat">
@@ -414,7 +414,7 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
             <button type="button" class="seg-btn active" data-type="expense">खर्च</button>
             <button type="button" class="seg-btn" data-type="income">आम्दानी</button>
             <button type="button" class="seg-btn" data-type="loan">सापटी दिएको</button>
-            <button type="button" class="seg-btn" data-type="debt">ऋण / सापटी लिएको</button>
+            <button type="button" class="seg-btn" data-type="debt">ऋण लिएको</button>
           </div>
         </div>
 
@@ -469,8 +469,8 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
       <div class="legend">
         <span><i class="dot" style="background:var(--income)"></i> आम्दानी</span>
         <span><i class="dot" style="background:var(--expense)"></i> खर्च</span>
-        <span><i class="dot" style="background:var(--warn)"></i> सापटी दिएको</span>
-        <span><i class="dot" style="background:var(--debt)"></i> ऋण लिएको</span>
+        <span><i class="dot" style="background:var(--warn)"></i> सापटी</span>
+        <span><i class="dot" style="background:var(--debt)"></i> ऋण</span>
       </div>
     </section>
   </div>
@@ -523,11 +523,11 @@ tbody tr.row-debt:hover{background:rgba(37,99,235,.13);}
     </div>
 
     <div class="summary">
-      <div class="row"><span>जम्मा आम्दानी (जोड्ने)</span><strong style="color:var(--income)" id="tIncome">रु. 0.00</strong></div>
-      <div class="row"><span>जम्मा खर्च (घटाउने)</span><strong style="color:var(--expense)" id="tExpense">रु. 0.00</strong></div>
-      <div class="row"><span>सापटी बाँकी — प्राप्त गर्न बाँकी (घटाउने)</span><strong style="color:var(--warn)" id="tLoanOut">रु. 0.00</strong></div>
+      <div class="row"><span>जम्मा आम्दानी </span><strong style="color:var(--income)" id="tIncome">रु. 0.00</strong></div>
+      <div class="row"><span>जम्मा खर्च </span><strong style="color:var(--expense)" id="tExpense">रु. 0.00</strong></div>
+      <div class="row"><span>सापटी </span><strong style="color:var(--warn)" id="tLoanOut">रु. 0.00</strong></div>
       <div class="row total"><span>कुल बचत</span><strong id="tBalance">रु. 0.00</strong></div>
-      <div class="row"><span>ऋण बाँकी — तिर्न बाँकी (छुट्टै, बचतमा असर नगर्ने)</span><strong style="color:var(--debt)" id="tDebtOut">रु. 0.00</strong></div>
+      <div class="row"><span>ऋण </span><strong style="color:var(--debt)" id="tDebtOut">रु. 0.00</strong></div>
       <div class="row"><span>कुल कारोबार संख्या</span><strong id="tCount">0</strong></div>
       <div class="note">
         <b>सही सूत्र: कुल बचत = जम्मा आम्दानी − जम्मा खर्च − सापटी बाँकी</b><br>
